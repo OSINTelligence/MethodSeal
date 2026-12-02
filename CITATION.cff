@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use MethodSeal in your work, please cite it using the metadata below."
+type: software
+title: MethodSeal
+abstract: >-
+  Pre-register your methodology, hash-seal it, and the machine stops you from
+  quietly moving the goalposts. MethodSeal is a five-mode experiment workflow
+  skill, a deterministic pre-tool-use enforcement hook (freeze gate and
+  cold-start gate), and a canonical SHA-256 sealing routine. Enforcement runs
+  at the tool-call boundary, outside any AI model, so it works with any model,
+  any agent runtime, and any empirical discipline. Pure Python standard
+  library, MIT licensed.
+authors:
+  - family-names: Kistner
+    given-names: Jamey
+    affiliation: OSINTelligence LLC
+version: 1.0.0
+date-released: 2026-07-25
+doi: 10.17605/OSF.IO/H64GM
+identifiers:
+  - type: doi
+    value: 10.17605/OSF.IO/H64GM
+    description: Open Science Framework record of the v1.0.0 release
+repository-code: "https://github.com/OSINTelligence/MethodSeal"
+url: "https://github.com/OSINTelligence/MethodSeal"
+license: MIT
+keywords:
+  - pre-registration
+  - reproducibility
+  - research integrity
+  - open science
+  - experiment design
+  - AI agents
+  - AI governance
+  - SHA-256

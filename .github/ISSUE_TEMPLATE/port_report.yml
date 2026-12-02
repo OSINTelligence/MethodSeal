@@ -1,0 +1,56 @@
+name: Port report
+description: You ran MethodSeal on an agent runtime other than Claude Code. Share how it went.
+labels: ["port"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Port reports show which runtimes MethodSeal works on. Walk the conformance checklist in docs/PORTING.md (section 5) and tick what held on your stack.
+  - type: input
+    id: runtime
+    attributes:
+      label: Runtime and version
+      placeholder: "Name, version, and how it invokes pre-tool-call commands"
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform and Python version
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: MethodSeal version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Conformance checklist (docs/PORTING.md section 5)
+      options:
+        - label: "`python experiment_gate.py --smoke-check` passes on this platform."
+        - label: "An edit to a path in `frozen_paths` with a `🔒 frozen` ledger row is blocked."
+        - label: "The same edit with that row flipped to `🔧 deviating` is allowed."
+        - label: "Flipping the row back to `✅ resolved` blocks again."
+        - label: "Editing the ledger, `decisions.md`, or a `.sha256` sidecar is never blocked."
+        - label: "Editing a run output not listed in `frozen_paths` is allowed (experiment not RUNNING)."
+        - label: "With a RUNNING experiment and no re-grounding reads, a shell command naming the experiment directory is blocked; after reading the pre-registration and the ledger it is allowed."
+        - label: "With the registry absent or empty, nothing is ever blocked."
+        - label: "A corrupted registry, marker or ledger allows the call (fail-open) rather than erroring."
+        - label: "`seal_prereg.py` on the bundled `EXAMPLE/PRE_REGISTRATION.md` reproduces the hash in its sidecar exactly."
+  - type: textarea
+    id: seal
+    attributes:
+      label: Output of python seal_prereg.py EXAMPLE/PRE_REGISTRATION.md --print
+      description: The interoperability test. It should match the first token of EXAMPLE/PRE_REGISTRATION.md.sha256.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: adapter
+    attributes:
+      label: Adapter notes
+      description: How you mapped the runtime's tool calls onto the hook's input contract, and anything that did not map.

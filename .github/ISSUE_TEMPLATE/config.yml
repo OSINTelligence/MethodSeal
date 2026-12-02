@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Installation and usage docs
+    url: https://github.com/OSINTelligence/MethodSeal/tree/main/docs
+    about: Install patterns, the five modes, every output file, and the porting guide.
