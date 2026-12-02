@@ -24,6 +24,18 @@ identifiers:
 repository-code: "https://github.com/OSINTelligence/MethodSeal"
 url: "https://github.com/OSINTelligence/MethodSeal"
 license: MIT
+references:
+  - type: book
+    title: "The Sovereign Stack: Architecture, Discipline, and Evidence from One Desk"
+    authors:
+      - family-names: Kistner
+        given-names: Jamey
+    publisher:
+      name: OSINTelligence LLC
+    year: 2026
+    doi: 10.5281/zenodo.22316158
+    url: "https://osintelligence-llc.gitbook.io/osintelligence/the-instrument-methodseal"
+    notes: "MethodSeal is documented in the chapter The Instrument · MethodSeal."
 keywords:
   - pre-registration
   - reproducibility

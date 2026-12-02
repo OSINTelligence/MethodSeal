@@ -8,6 +8,7 @@
   <img alt="Python 3.8+, standard library only" src="https://img.shields.io/badge/python-3.8%2B%20%7C%20stdlib%20only-3776ab">
   <a href="https://github.com/OSINTelligence/MethodSeal/actions/workflows/verify.yml"><img alt="verify" src="https://github.com/OSINTelligence/MethodSeal/actions/workflows/verify.yml/badge.svg"></a>
   <a href="https://proofofusefulness.com/reports/methodseal"><img alt="Proof of Usefulness: 89.79" src="https://img.shields.io/badge/Proof%20of%20Usefulness-89.79-c9474f"></a>
+  <a href="https://osintelligence-llc.gitbook.io/osintelligence/the-instrument-methodseal"><img alt="Monograph chapter: The Instrument, MethodSeal" src="https://img.shields.io/badge/monograph-The%20Instrument%20%C2%B7%20MethodSeal-8957e5"></a>
 </p>
 
 # MethodSeal
@@ -17,6 +18,16 @@
 Your methods are sealed before you measure anything, and they stay sealed unless you change them in the open. Enforcement happens at the tool-call boundary, outside any AI model, so it holds the same whether the experiment is driven by a person, a frontier model over an API, or a local model on your own hardware. Nothing in it is specific to a field, a model, or an agent runtime.
 
 Pure Python standard library. Zero dependencies. MIT.
+
+## Where it comes from
+
+MethodSeal is derived from the working governance stack documented in *The Sovereign Stack: Architecture, Discipline, and Evidence from One Desk*, and it is that stack in miniature:
+
+- **Stateless by construction.** The experiment's state lives in files on disk (the pre-registration, the ledger, the decisions log), never in the model's memory. The agent is treated as amnesiac on purpose.
+- **Deterministic gates outside the model.** The enforcement hook is the same kind of pre-tool-use gate that governs the agents in the full stack. It decides from the files and the session transcript, never from what the model says it did.
+- **A skill and a hook as one workflow.** The skill lays out how the work has to be done; the hook makes the shortcut unreachable. Governance covers how the job gets done, not only what is off limits.
+
+The monograph gives it a chapter of its own, including the incident that produced the cold-start gate: **[The Instrument · MethodSeal](https://osintelligence-llc.gitbook.io/osintelligence/the-instrument-methodseal)**. The principle underneath it is [Stateless by Construction](https://osintelligence-llc.gitbook.io/osintelligence/part-i-the-architecture/4-stateless-by-construction).
 
 ## How it works
 
@@ -112,7 +123,7 @@ The local seal proves the methodology has not changed. On its own it cannot prov
 - **Independently assessed:** scored 89.79 on HackerNoon's Proof of Usefulness ([report](https://proofofusefulness.com/reports/methodseal), [interview](https://hackernoon.com/methodseal-earns-an-8979-proof-of-usefulness-score-for-enforcing-reproducible-experiments)).
 - **Tested on the target machine** on 2026-07-26 (Windows 11, Python 3.10.11): verifier 17/17, smoke check 34/34, live conformance drill 20/20.
 - **Hash-compatible with its origin:** derived from the author's working implementation with no change to the enforcement logic or the hash algorithm, so a pre-registration sealed with this release produces the same hash as one sealed with the original.
-- **Lineage:** MethodSeal is the experiment discipline behind the sealed, pre-registered experiments in *The Sovereign Stack: Architecture, Discipline, and Evidence from One Desk* ([concept DOI 10.5281/zenodo.22316158](https://doi.org/10.5281/zenodo.22316158), [read it on GitBook](https://osintelligence-llc.gitbook.io/osintelligence)), released here as a standalone tool.
+- **Lineage:** MethodSeal is the experiment discipline behind the sealed, pre-registered experiments in *The Sovereign Stack* ([concept DOI 10.5281/zenodo.22316158](https://doi.org/10.5281/zenodo.22316158)), released here as a standalone tool. Its chapter: [The Instrument · MethodSeal](https://osintelligence-llc.gitbook.io/osintelligence/the-instrument-methodseal).
 
 ## Citing MethodSeal
 
