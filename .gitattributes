@@ -1,0 +1,11 @@
+# MethodSeal ships a SHA-256 manifest over exact bytes (SHA256SUMS).
+# Disable every line-ending and text conversion so that a checkout on any
+# platform, including Windows with core.autocrlf=true, reproduces the sealed
+# bytes and `python verify_package.py` passes on a fresh clone.
+* -text
+
+# Keep repository-only files out of `git archive` and GitHub source archives,
+# so an archive of a release tag carries the release tree and nothing else.
+.github         export-ignore
+.gitattributes  export-ignore
+.gitignore      export-ignore

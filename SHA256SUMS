@@ -1,0 +1,25 @@
+# SHA256SUMS - MethodSeal v1.0.0
+# Algorithm: SHA-256 over each file's raw bytes (LF line endings). Deterministic: same files -> same manifest.
+# Regenerate:  python internal/tools/build_release.py
+# Verify:      python verify_package.py            (any platform, no dependencies)
+#              sha256sum -c SHA256SUMS             (Linux / macOS / Git-Bash)
+# The example pre-registration also carries a canonical-prefix seal in
+# EXAMPLE/PRE_REGISTRATION.md.sha256 - reproduce it with:
+#              python seal_prereg.py EXAMPLE/PRE_REGISTRATION.md --print
+f0abdbd72ece5235224fde6f51bac2c845ce759713f0b6428e56bb7450dc6e11  CHANGELOG.md
+1f72055889ed62a14a6c148a15dc9aac3e32b07d6df3d432671d87caaba5e706  EXAMPLE/EXPERIMENT_LEDGER.md
+4f94ac52dd0c5396883b9d1c4d1095a2304a42642f2b29536371bef12ac2be45  EXAMPLE/PRE_REGISTRATION.md
+00302d98c17f9cee7e1d5ba337e4d23b4026fe796bf89cff3cea93e07c8f6550  EXAMPLE/PRE_REGISTRATION.md.sha256
+d04d14664adffbc07589e22db92cfc47214dbc39bec1b55feceeaf31dc7506bc  EXAMPLE/decisions.md
+138f0e872320bcde1c670f47fb4c7808fec0655256811b71e15d6235e9564074  EXPERIMENT_DISCIPLINE.md
+626c952565940a697a1b138174b0bc9ad531a5229c80d88557d195a928267a76  LICENSE
+9e1916f58ec0aa0f6b8aaccf1e8fff5b4c379d71602ee724216d66331c639205  README.md
+59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03  VERSION
+9dce5c5449560eaf01bc44c4a3a57d1fc4e085c5d9becebf3d7db8c18d0fb1d1  docs/INSTALL.md
+f6821bf08912c61383ec32b40f33b4e90fee211c2a773496b2386f23f6242764  docs/OUTPUTS.md
+be15319f2a67419deca126163b4cd46dbc31d488814e09fa0c9d6539bcd19c82  docs/PORTING.md
+0c07f3311ff1d486f18ea8166c4e7cee18ea88cdef1f4770949e56f2334cc355  docs/USAGE.md
+8ef901a745bfd3f9b2930dad9936ed52900767fc43dd6ff5955cf1a3472e20b3  experiment.md
+c66b92fa7b2d181705f6f8851ba1f27c9e77c570ff21a1fbe4b712a192ef70ab  experiment_gate.py
+28cacc13234896edd4bc6284810ef28cca0245b0696208edd90ca6bfef71c71c  seal_prereg.py
+2efbe5767941243c5d9759ed04d76fb8e6c0fff046020ad3e647b371f3501c06  verify_package.py
