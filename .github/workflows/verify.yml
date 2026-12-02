@@ -1,0 +1,88 @@
+name: verify
+
+# Re-proves the sealed release on every push: the manifest anchor, the
+# release-tree inventory, every file hash, the example seal, and the gate's
+# smoke check, on Linux, macOS and Windows.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+  PYTHONIOENCODING: "utf-8"
+
+jobs:
+  verify:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.10", "3.13"]
+    steps:
+      - name: Check out (no line-ending conversion, see .gitattributes)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Manifest anchor (published SHA-256 of SHA256SUMS)
+        shell: python
+        run: |
+          import hashlib, sys
+          # The published own-hash of the v1.0.0 manifest. Changing it is a
+          # deliberate, visible act that belongs to a new release.
+          expected = "a371bdab9155c63131e2c906374fce0533e28b0c7bb3837d14e1f7837b69adff"
+          actual = hashlib.sha256(open("SHA256SUMS", "rb").read()).hexdigest()
+          print("expected", expected)
+          print("actual  ", actual)
+          sys.exit(0 if actual == expected else 1)
+
+      - name: Release-tree inventory (manifest files only, nothing extra)
+        shell: python
+        run: |
+          import subprocess, sys
+          repo_only = (".github/", ".gitattributes", ".gitignore", "CITATION.cff", "SHA256SUMS")
+          tracked = subprocess.run(["git", "ls-files", "-z"], capture_output=True, check=True).stdout
+          tracked = {p for p in tracked.decode("utf-8").split("\0") if p}
+          release_tree = {p for p in tracked if not p.startswith(repo_only)}
+          manifest = set()
+          for line in open("SHA256SUMS", encoding="utf-8"):
+              line = line.strip()
+              if line and not line.startswith("#"):
+                  manifest.add(line.split(None, 1)[1].strip())
+          extra, missing = sorted(release_tree - manifest), sorted(manifest - release_tree)
+          print(f"{len(release_tree)} files in release tree, {len(manifest)} in manifest")
+          for p in extra:
+              print("  EXTRA  ", p)
+          for p in missing:
+              print("  MISSING", p)
+          sys.exit(1 if extra or missing else 0)
+
+      - name: verify_package.py (every hash + independent seal re-derivation)
+        run: python verify_package.py
+
+      - name: seal_prereg.py reproduces the example seal
+        shell: python
+        run: |
+          import subprocess, sys
+          recorded = open("EXAMPLE/PRE_REGISTRATION.md.sha256", encoding="utf-8").read().split()[0].lower()
+          print("sidecar", recorded)
+          r = subprocess.run([sys.executable, "seal_prereg.py", "EXAMPLE/PRE_REGISTRATION.md", "--verify", recorded])
+          sys.exit(r.returncode)
+
+      - name: Gate smoke check
+        run: python experiment_gate.py --smoke-check
+
+      - name: Nothing was modified by the checks
+        run: git diff --exit-code
