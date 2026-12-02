@@ -2,6 +2,8 @@
 
 Thanks for looking. MethodSeal holds itself to the rule it enforces: a stated hash pins a stated set of bytes. That shapes how changes land.
 
+Everyone taking part is expected to follow the [code of conduct](CODE_OF_CONDUCT.md).
+
 ## How released bytes work
 
 - The repository root is a sealed release. Every file listed in `SHA256SUMS` is fixed for that version, and CI fails if any of them changes or if an unlisted file appears beside them.

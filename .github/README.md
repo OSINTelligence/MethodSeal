@@ -132,7 +132,7 @@ GitHub's **Cite this repository** button reads [`CITATION.cff`](../CITATION.cff)
 
 ## Contributing and security
 
-Bug reports and port reports from other agent runtimes are welcome; see [CONTRIBUTING](CONTRIBUTING.md) for how released bytes and new versions work. For anything that lets a frozen artifact change without a logged deviation, see [SECURITY](SECURITY.md).
+Bug reports and port reports from other agent runtimes are welcome; see [CONTRIBUTING](CONTRIBUTING.md) for how released bytes and new versions work, and the [code of conduct](CODE_OF_CONDUCT.md) for how we work together. For anything that lets a frozen artifact change without a logged deviation, see [SECURITY](SECURITY.md).
 
 ## License
 
